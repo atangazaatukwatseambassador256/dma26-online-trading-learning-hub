@@ -6,5 +6,5 @@ import netlify from '@netlify/vite-plugin-tanstack-start'
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
-  plugins: [tailwindcss(), tanstackStart(), viteReact(), netlify()],
+  plugins: [tailwindcss(), tanstackStart(), netlify(), viteReact()],
 })

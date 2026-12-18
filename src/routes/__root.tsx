@@ -29,6 +29,10 @@ export const Route = createRootRoute({
         content: siteDescription,
       },
       {
+        name: 'google-site-verification',
+        content: 'VpWEhSlYfs7Af5ujVubA3myj5jt2d8pFXQh9UOw365Q',
+      },
+      {
         property: 'og:title',
         content: siteName,
       },

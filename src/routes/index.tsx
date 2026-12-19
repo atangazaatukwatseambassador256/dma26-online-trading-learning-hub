@@ -71,7 +71,7 @@ function Home() {
 
       <section className="dma5-learning" id="about">
         <div className="dma5-section-heading"><span>CHOOSE YOUR LEARNING PATH</span><h2>What would you like to learn?</h2><p>Start with a subject that interests you. Learn at your own pace.</p></div>
-        <div className="dma5-cards">{learningAreas.map(({title,subtitle,image,description,icon:Icon}) => <article className="dma5-learning-card" key={title}><div className="dma5-card-image"><img src={image} alt=""/><span><Icon/></span></div><div className="dma5-card-content"><small>{subtitle}</small><h3>{title}</h3><p>{description}</p><a href={`/learn?category=${encodeURIComponent(title)}`}>Learn More <ArrowUpRight size={17}/></a></div></article>)}</div>
+        <div className="dma5-cards">{learningAreas.map(({title,subtitle,image,description,icon:Icon}) => <article className="dma5-learning-card" key={title}><div className="dma5-card-image"><img src={image} alt=""/><span><Icon/></span></div><div className="dma5-card-content"><small>{subtitle}</small><h3>{title}</h3><p>{description}</p><a href={title === 'Forex Trading' ? '/learn' : `/learn?category=${encodeURIComponent(title)}`}>Learn More <ArrowUpRight size={17}/></a></div></article>)}</div>
       </section>
 
       <section className="dma5-benefits">

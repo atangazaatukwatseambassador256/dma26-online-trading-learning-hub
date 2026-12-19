@@ -9,7 +9,7 @@ import { useState } from 'react'
 export const Route = createFileRoute('/')({ component: Home })
 
 const learningAreas = [
-  { title: 'Forex Trading', subtitle: 'Trade currency markets', image: '/img/forex-learning.jpg', description: 'Learn currency pairs, pips, charts, market sessions and risk management.', icon: ChartNoAxesCombined },
+  { title: 'Forex Notes', subtitle: 'Study Forex lessons and PDFs', image: '/img/forex-learning.jpg', description: 'Open the Beginner, Intermediate and Advanced Forex notes, with individual PDFs to read or download.', icon: ChartNoAxesCombined },
   { title: 'Crypto Trading', subtitle: 'Explore digital assets', image: '/img/crypto-learning.jpg', description: 'Understand Bitcoin, blockchain, wallets, exchanges and market risks.', icon: Bitcoin },
   { title: 'Binary Options', subtitle: 'Understand fixed-time contracts', image: '/img/binary-learning.jpg', description: 'Learn how expiry times, payouts and probabilities work—and why risks are high.', icon: WalletCards },
   { title: 'Online Business', subtitle: 'Build digital skills', image: '/img/business-learning.jpg', description: 'Explore e-commerce, dropshipping, affiliate marketing and freelancing.', icon: BriefcaseBusiness },
@@ -71,7 +71,7 @@ function Home() {
 
       <section className="dma5-learning" id="about">
         <div className="dma5-section-heading"><span>CHOOSE YOUR LEARNING PATH</span><h2>What would you like to learn?</h2><p>Start with a subject that interests you. Learn at your own pace.</p></div>
-        <div className="dma5-cards">{learningAreas.map(({title,subtitle,image,description,icon:Icon}) => <article className="dma5-learning-card" key={title}><div className="dma5-card-image"><img src={image} alt=""/><span><Icon/></span></div><div className="dma5-card-content"><small>{subtitle}</small><h3>{title}</h3><p>{description}</p><a href={title === 'Forex Trading' ? '/learn' : `/learn?category=${encodeURIComponent(title)}`}>Learn More <ArrowUpRight size={17}/></a></div></article>)}</div>
+        <div className="dma5-cards">{learningAreas.map(({title,subtitle,image,description,icon:Icon}) => <article className="dma5-learning-card" key={title}><div className="dma5-card-image"><img src={image} alt=""/><span><Icon/></span></div><div className="dma5-card-content"><small>{subtitle}</small><h3>{title}</h3><p>{description}</p><a href={title === 'Forex Notes' ? '/learn' : `/learn?category=${encodeURIComponent(title)}`}>{title === 'Forex Notes' ? 'Open Forex Notes' : 'Learn More'} <ArrowUpRight size={17}/></a></div></article>)}</div>
       </section>
 
       <section className="dma5-benefits">

@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ArrowLeft, ArrowUpRight, BookOpen, Download, GraduationCap, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, BookOpen, GraduationCap, ShieldCheck } from 'lucide-react'
 
 export const Route = createFileRoute('/learn')({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -32,7 +32,7 @@ function LearningHub() {
       <div className="mb-10 max-w-3xl">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-bold tracking-wider text-emerald-300"><GraduationCap size={15}/> STUDENT LEARNING CENTRE</div>
         <h1 className="text-4xl font-black tracking-tight text-white sm:text-5xl">{isForex ? 'Forex Trading Learning Centre' : category + ' Learning Centre'}</h1>
-        <p className="mt-4 text-lg leading-8 text-slate-300">{isForex ? 'Follow the lessons in order, strengthen your understanding step by step, and open or download each study note as a PDF.' : 'This learning path is being prepared. Forex Trading lessons are available now.'}</p>
+        <p className="mt-4 text-lg leading-8 text-slate-300">{isForex ? 'Follow the lessons in order, strengthen your understanding step by step, and read each study note online.' : 'This learning path is being prepared. Forex Trading lessons are available now.'}</p>
       </div>
       {isForex ? <div className="space-y-10">
         {['BEGINNER', 'INTERMEDIATE', 'ADVANCED'].map((level) => <section key={level}>
@@ -42,8 +42,7 @@ function LearningHub() {
               <div className="mb-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-400/10 text-lg font-black text-emerald-300 sm:mb-0">{lesson.number}</div>
               <div className="min-w-0 flex-1"><h3 className="text-lg font-bold text-white">{lesson.title}</h3><p className="mt-1 text-sm leading-6 text-slate-400">{lesson.detail}</p></div>
               <div className="mt-4 flex shrink-0 flex-wrap gap-2 sm:mt-0">
-                <a href={'/notes/' + lesson.file} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-emerald-400 px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-emerald-300">Open PDF <ArrowUpRight size={16}/></a>
-                <a href={'/notes/' + lesson.file} download className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/10"><Download size={16}/> Download</a>
+                <a href={'/read?file=' + encodeURIComponent(lesson.file)} className="inline-flex items-center gap-2 rounded-lg bg-emerald-400 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 hover:bg-emerald-300">Read Online <ArrowUpRight size={16}/></a>
               </div>
             </article>)}
           </div>

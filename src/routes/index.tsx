@@ -22,7 +22,7 @@ function Header() {
       <a href="/" className="dma5-brand"><span className="dma5-brand-mark"><ChartNoAxesCombined size={31}/></span><span><strong>DMA <i>26</i></strong><small>ONLINE TRADING LEARNING HUB</small></span></a>
       <button className="dma5-menu" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
       <nav className={open ? 'dma5-nav open' : 'dma5-nav'}>
-        <a className="active" href="/">Home</a><a href="/learn">Learning Hub</a><a href="/#trade-demo">Trading Guides</a><a href="/#results">Results Demo</a><a href="/#about">About Us</a><a href="/jobs">Jobs &amp; Earnings</a><a href="/jobs">Jobs &amp; Earnings</a>
+        <a className="active" href="/">Home</a><a href="/learn">Learning Hub</a><a href="/#trade-demo">Trading Guides</a><a href="/#results">Results Demo</a><a href="/#about">About Us</a><a href="/jobs">Jobs &amp; Earnings</a>
         <a className="dma5-login" href="/account?mode=login">Login</a><a className="dma5-start" href="/learn">Get Started Free <ArrowRight size={16}/></a>
       </nav>
     </div>

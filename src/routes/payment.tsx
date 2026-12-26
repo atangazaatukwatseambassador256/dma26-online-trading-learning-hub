@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
 
 export const Route = createFileRoute('/payment')({ component: PaymentPage })
 
@@ -181,7 +181,7 @@ function PaymentPage() {
   )
 }
 
-const fieldStyle: React.CSSProperties = {
+const fieldStyle: CSSProperties = {
   width: '100%',
   boxSizing: 'border-box',
   padding: '12px 13px',

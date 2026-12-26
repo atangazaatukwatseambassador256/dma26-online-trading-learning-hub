@@ -8,7 +8,7 @@ function Header() {
   const [open, setOpen] = useState(false)
   return <header className="dma5-header">
     <div className="dma5-header-inner">
-      <a href="/" className="dma5-brand"><span className="dma5-brand-mark"><BriefcaseBusiness size={31}/></span><span><strong>DMA <i>26</i></strong><small>ONLINE INCOME &amp; MONEY-MAKING HUB</small></span></a>
+      <a href="/" className="dma5-brand"><span className="dma5-brand-mark"><BriefcaseBusiness size={31}/></span><span><strong>EFFINITY EARNINGS</strong><small>ONLINE WORK · LEARNING · EARNING</small></span></a>
       <button className="dma5-menu" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
       <nav className={open ? 'dma5-nav open' : 'dma5-nav'}>
         <a className="active" href="/">Home</a><a href="/jobs">Jobs &amp; Earnings</a><a className="dma5-login" href="/account?mode=login">Login</a><a className="dma5-start" href="/jobs">Get Started <ArrowRight size={16}/></a>

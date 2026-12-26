@@ -1,9 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, BriefcaseBusiness, Brush, Clapperboard,
-  Code2, Headset, Laptop, Megaphone, PenLine, Search, Share2, ShoppingBag,
-  Video, Wallet, X,
+  ArrowLeft, ArrowRight, ArrowUpRight, BriefcaseBusiness, Brush, Code2,
+  Laptop, Megaphone, PenLine, Search, Share2, ShoppingBag, Video, Wallet,
 } from 'lucide-react'
 
 export const Route = createFileRoute('/jobs')({ component: JobsPage })

@@ -22,7 +22,7 @@ function Header() {
       <a href="/" className="dma5-brand"><span className="dma5-brand-mark"><ChartNoAxesCombined size={31}/></span><span><strong>DMA <i>26</i></strong><small>ONLINE TRADING LEARNING HUB</small></span></a>
       <button className="dma5-menu" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
       <nav className={open ? 'dma5-nav open' : 'dma5-nav'}>
-        <a className="active" href="/">Home</a><a href="/learn">Learning Hub</a><a href="/#trade-demo">Trading Guides</a><a href="/#results">Results Demo</a><a href="/#about">About Us</a>
+        <a className="active" href="/">Home</a><a href="/learn">Learning Hub</a><a href="/#trade-demo">Trading Guides</a><a href="/#results">Results Demo</a><a href="/#about">About Us</a><a href="/jobs">Jobs &amp; Earnings</a><a href="/jobs">Jobs &amp; Earnings</a>
         <a className="dma5-login" href="/account?mode=login">Login</a><a className="dma5-start" href="/learn">Get Started Free <ArrowRight size={16}/></a>
       </nav>
     </div>
@@ -49,7 +49,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="dma5-showcase" id="results">
+      <section className="dma5-jobs-entry"><div><span>NEW OPPORTUNITY</span><h2>Explore online jobs &amp; earning opportunities</h2><p>Discover practical digital work, example prices and how to get started — from beginner-friendly services to professional online careers.</p></div><a href="/jobs">Explore jobs &amp; prices <ArrowRight size={18}/></a></section>\n\n      <section className="dma5-showcase" id="results">
         <div className="dma5-panel dma5-win-panel">
           <div className="dma5-panel-title"><span className="dma5-check">✓</span><div><small>VISUAL EXAMPLE</small><h2>A Winning Trade</h2></div><b>DEMO</b></div>
           <div className="dma5-chart">
@@ -84,7 +84,11 @@ function Home() {
       </section>
       <section className="dma5-cta" id="trade-demo"><div><small>YOUR LEARNING JOURNEY STARTS HERE</small><h2>Start building your trading knowledge today.</h2><p>Explore lessons and practise with simulated examples before risking real money.</p></div><a href="/learn">Create Your Free Learning Account <ArrowRight/></a></section>
       <section className="dma5-risk"><ShieldCheck/><p><b>Risk reminder:</b> Forex, cryptocurrency, CFDs and binary options involve substantial risk. You can lose some or all of the money you put at risk. DMA 26 is an educational platform, not a broker or financial adviser. No profits are guaranteed. All money and performance figures on this homepage are illustrative demonstrations.</p></section>
-    </main>
-    <footer className="dma5-footer"><div className="dma5-footer-brand"><b>DMA <i>26</i></b><span>ONLINE TRADING LEARNING HUB</span></div><nav><a href="/">Home</a><a href="/learn">Learning Hub</a><a href="/account">My Account</a></nav><small>© {new Date().getFullYear()} DMA 26 · Learn today. Decide responsibly.</small></footer>
+    </main><style>
+.dma5-jobs-entry{max-width:1240px;margin:30px auto 72px;padding:30px 34px;border:1px solid rgba(37,211,157,.25);border-radius:22px;background:linear-gradient(115deg,rgba(8,30,48,.98),rgba(12,53,60,.94));display:flex;align-items:center;justify-content:space-between;gap:24px;color:#f8fafc;box-shadow:0 18px 55px rgba(2,8,23,.18)}
+.dma5-jobs-entry span{color:#34d399;font-size:11px;font-weight:900;letter-spacing:.16em}.dma5-jobs-entry h2{margin:8px 0;font-size:clamp(22px,3vw,32px);font-weight:850}.dma5-jobs-entry p{margin:0;color:#cbd5e1;max-width:650px;line-height:1.7;font-size:14px}.dma5-jobs-entry>a{flex-shrink:0;display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:12px;background:#34d399;color:#06251d;font-weight:900;text-decoration:none}
+@media(max-width:700px){.dma5-jobs-entry{margin:20px 16px 48px;padding:24px;align-items:flex-start;flex-direction:column}.dma5-jobs-entry>a{width:100%;justify-content:center;box-sizing:border-box}}
+</style>
+    <footer className="dma5-footer"><div className="dma5-footer-brand"><b>DMA <i>26</i></b><span>ONLINE TRADING LEARNING HUB</span></div><nav><a href="/">Home</a><a href="/learn">Learning Hub</a><a href="/jobs">Jobs &amp; Earnings</a><a href="/account">My Account</a></nav><small>© {new Date().getFullYear()} DMA 26 · Learn today. Decide responsibly.</small></footer>
   </div>
 }

@@ -8,8 +8,8 @@ import { NotFoundPage } from '@/components/error-pages'
 import '../styles.css'
 import '../dma.css'
 
-const siteName = 'DMA 26 Online Trading Learning Hub'
-const siteDescription = 'Learn Forex at your own pace with beginner-friendly trading notes and flexible study passes for learners in Uganda.'
+const siteName = 'Effinity Earnings | Online Work, Learning & Income Opportunities'
+const siteDescription = 'Explore online work, practical learning, earning opportunities, digital jobs, online businesses and trading education with Effinity Earnings.'
 
 export const Route = createRootRoute({
   head: () => ({

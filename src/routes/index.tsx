@@ -46,6 +46,6 @@ function Home() {
 .dma5-jobs-entry span{color:#34d399;font-size:11px;font-weight:900;letter-spacing:.16em}.dma5-jobs-entry h2{margin:8px 0;font-size:clamp(22px,3vw,32px);font-weight:850}.dma5-jobs-entry p{margin:0;color:#cbd5e1;max-width:650px;line-height:1.7;font-size:14px}.dma5-jobs-entry>a{flex-shrink:0;display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:12px;background:#34d399;color:#06251d;font-weight:900;text-decoration:none}
 @media(max-width:700px){.dma5-jobs-entry{margin:20px 16px 48px;padding:24px;align-items:flex-start;flex-direction:column}.dma5-jobs-entry>a{width:100%;justify-content:center;box-sizing:border-box}}
     </style>
-    <footer className="dma5-footer"><div className="dma5-footer-brand"><b>EFFINITY <i>EARNINGS</i></b><span>ONLINE WORK · LEARNING · EARNING</span></div><nav><a href="/">Home</a><a href="/jobs">Jobs &amp; Earnings</a><a href="/account">My Account</a></nav><small>© {new Date().getFullYear()} Global Wealth Network · Learn today, earn tomorrow.</small></footer>
+    <footer className="dma5-footer"><div className="dma5-footer-brand"><b>GLOBAL WEALTH NETWORK</b><span>ONLINE WORK · LEARNING · EARNING</span></div><nav><a href="/">Home</a><a href="/jobs">Jobs &amp; Earnings</a><a href="/account">My Account</a></nav><small>© {new Date().getFullYear()} Global Wealth Network · Learn today, earn tomorrow.</small></footer>
   </div>
 }

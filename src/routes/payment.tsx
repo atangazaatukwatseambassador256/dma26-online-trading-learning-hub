@@ -1,48 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
-
+import { useEffect,useState } from 'react'
 export const Route = createFileRoute('/payment')({ component: PaymentPage })
-
-const opportunities = [
-  { id: 'social-media', title: 'Social Media Management', fee: 34500 },
-  { id: 'video-editing', title: 'Short-form Video Editing', fee: 29500 },
-  { id: 'website-creation', title: 'Website Creation', fee: 59500 },
-  { id: 'virtual-assistant', title: 'Virtual Assistant', fee: 39500 },
-  { id: 'graphic-design', title: 'Graphic Design', fee: 19500 },
-  { id: 'customer-support', title: 'Online Customer Support', fee: 39500 },
-  { id: 'affiliate', title: 'Affiliate Marketing', fee: 34500 },
-  { id: 'digital-products', title: 'Digital Products', fee: 44500 },
-  { id: 'tutoring', title: 'Online Tutoring', fee: 19500 },
-  { id: 'cv-writing', title: 'CV and Resume Writing', fee: 22500 },
-  { id: 'online-research', title: 'Online Research', fee: 24500 },
-  { id: 'content-writing', title: 'Content Writing', fee: 29500 },
-]
-
-function PaymentPage() {
-  const [registration, setRegistration] = useState<{fullName:string;username:string;email:string;phone:string}|null>(null)
-  const [jobId, setJobId] = useState('graphic-design')
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    setJobId(params.get('job') || 'graphic-design')
-    try {
-      const saved = sessionStorage.getItem('dma26-registration')
-      if (saved) setRegistration(JSON.parse(saved))
-    } catch { /* keep registration unavailable message */ }
-  }, [])
-  const job = opportunities.find(item => item.id === jobId) ?? opportunities[4]
-  return <main style={{minHeight:'100vh',background:'#071321',color:'#e8eef8',fontFamily:'inherit',padding:'32px 16px'}}>
-    <div style={{maxWidth:650,margin:'0 auto'}}>
-      <a href={`/register?job=${job.id}` } style={{color:'#e8c77e',textDecoration:'none'}}>← Back to registration</a>
-      <section style={{marginTop:22,padding:28,borderRadius:20,border:'1px solid #34465a',background:'#0d1d2d'}}>
-        <p style={{color:'#e8c77e',fontWeight:800,letterSpacing:2,fontSize:11}}>DMA 26 · REGISTRATION PAYMENT</p>
-        <h1 style={{fontSize:32,margin:'8px 0'}}>Your selected opportunity</h1>
-        <h2 style={{color:'#e8c77e'}}>{job.title}</h2>
-        <p style={{fontSize:34,fontWeight:900,margin:'18px 0'}}>UGX {job.fee.toLocaleString('en-US')}</p>
-        <p style={{color:'#b8c7d8',lineHeight:1.8}}>This programme registration fee covers registration, learning, practical experience and Direct Job Provision for the selected opportunity.</p>
-        {registration ? <div style={{background:'#102438',padding:16,borderRadius:12,lineHeight:1.9,fontSize:13}}><b>Registration details</b><br/>Name: {registration.fullName}<br/>Username: {registration.username}<br/>Email: {registration.email}<br/>Phone: {registration.phone}</div> : <p style={{color:'#ffcf8b'}}>Registration details are not available in this browser session. Please return to registration and submit the form again.</p>}
-        <div style={{marginTop:20,padding:16,border:'1px solid #725f39',borderRadius:12,color:'#f2d99d',lineHeight:1.7}}>Payment methods and account details will be added in the next setup stage. Do not send money to an unofficial number or account.</div>
-        <p style={{fontSize:11,color:'#8195aa',marginTop:18}}>Direct job provision is subject to the specific role, employer terms and successful completion of the programme requirements. The job details and conditions should be provided before payment.</p>
-      </section>
-    </div>
-  </main>
+const opportunities = [{"id":"social-media","title":"Social Media Management","fee":34500},{"id":"video-editing","title":"Short-form Video Editing","fee":29500},{"id":"website-creation","title":"Website Creation","fee":59500},{"id":"virtual-assistant","title":"Virtual Assistant","fee":39500},{"id":"graphic-design","title":"Graphic Design","fee":19500},{"id":"customer-support","title":"Online Customer Support","fee":39500},{"id":"affiliate","title":"Affiliate Marketing","fee":34500},{"id":"digital-products","title":"Digital Products","fee":44500},{"id":"tutoring","title":"Online Tutoring","fee":19500},{"id":"cv-writing","title":"CV and Resume Writing","fee":22500},{"id":"online-research","title":"Online Research","fee":24500},{"id":"content-writing","title":"Content Writing","fee":29500},{"id":"foreign-chatting","title":"Foreign Chatting","fee":39500},{"id":"online-surveys","title":"Online Surveys","fee":19500},{"id":"data-entry","title":"Data Entry","fee":24500},{"id":"transcription","title":"Transcription","fee":29500},{"id":"website-app-testing","title":"Website and App Testing","fee":29500},{"id":"branding","title":"Branding Services","fee":34500},{"id":"influencer-marketing","title":"Influencer Marketing","fee":39500},{"id":"podcasting","title":"Podcast Production","fee":39500},{"id":"voice-over","title":"Voice-over Work","fee":29500},{"id":"meme-entertainment","title":"Meme and Entertainment Pages","fee":29500},{"id":"gaming-streaming","title":"Gaming and Live Streaming","fee":39500},{"id":"e-commerce","title":"E-commerce","fee":44500},{"id":"dropshipping","title":"Dropshipping","fee":44500},{"id":"online-courses","title":"Online Courses","fee":39500},{"id":"photography","title":"Photography","fee":29500},{"id":"print-on-demand","title":"Print-on-Demand","fee":39500},{"id":"blogging","title":"Blogging","fee":34500},{"id":"paid-newsletters","title":"Paid Newsletters","fee":34500},{"id":"ai-automation","title":"AI Automation Services","fee":59500},{"id":"cybersecurity","title":"Cybersecurity Services","fee":79500},{"id":"chatbot-creation","title":"Chatbot Creation","fee":59500},{"id":"seo","title":"Search Engine Optimisation (SEO)","fee":44500},{"id":"forex","title":"Forex Trading","fee":44500},{"id":"cryptocurrency","title":"Cryptocurrency","fee":44500},{"id":"binary-options","title":"Binary Options","fee":44500},{"id":"other-online-trading","title":"Other Online Trading Businesses","fee":49500},{"id":"youtube-content","title":"YouTube Content Creation","fee":39500},{"id":"online-business","title":"Other Online Businesses","fee":49500}]
+function PaymentPage(){
+ const [jobId,setJobId]=useState(opportunities[0].id)
+ const [registration,setRegistration]=useState<{fullName:string;username:string;email:string;phone:string}|null>(null)
+ useEffect(()=>{const p=new URLSearchParams(window.location.search);setJobId(p.get('job')||opportunities[0].id);try{const v=sessionStorage.getItem('dma26-registration');if(v)setRegistration(JSON.parse(v))}catch{}},[])
+ const job=opportunities.find(j=>j.id===jobId)||opportunities[0]
+ return <main style={{minHeight:'100vh',background:'#071321',color:'#e8eef8',padding:28,fontFamily:'inherit'}}><div style={{maxWidth:650,margin:'auto'}}><a href={'/register?job='+job.id} style={{color:'#e8c77e'}}>← Back to registration</a><section style={{marginTop:20,padding:26,borderRadius:18,background:'#0d1d2d'}}><p style={{color:'#e8c77e',fontWeight:900}}>DMA 26 · REGISTRATION PAYMENT</p><h1>{job.title}</h1><p style={{fontSize:32,color:'#e8c77e',fontWeight:900}}>UGX {job.fee.toLocaleString('en-US')}</p><p style={{color:'#b8c7d8',lineHeight:1.8}}>This registration fee covers registration, learning, practical experience and Direct Job Provision for the selected opportunity.</p>{registration?<div style={{padding:15,background:'#102438',borderRadius:10,lineHeight:1.8}}> <b>Applicant details</b><br/>Name: {registration.fullName}<br/>Username: {registration.username}<br/>Email: {registration.email}<br/>Phone: {registration.phone}</div>:<p style={{color:'#ffcf8b'}}>Registration details are not available in this browser session. Please return to registration and submit the form again.</p>}<div style={{marginTop:20,padding:15,border:'1px solid #725f39',borderRadius:10,color:'#f2d99d',lineHeight:1.7}}>Payment methods and account details will be added in the next setup stage. Do not send money to unofficial numbers or accounts.</div><p style={{fontSize:11,color:'#91a5ba',lineHeight:1.7,marginTop:18}}>Before payment is enabled, DMA 26 must display the specific employer, job description, eligibility criteria, placement terms and any conditions that apply. Income and trading results are not guaranteed.</p></section></div></main>
 }

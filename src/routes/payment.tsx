@@ -32,7 +32,7 @@ function PaymentPage() {
   const job = opportunities.find(item => item.id === jobId) ?? opportunities[4]
   return <main style={{minHeight:'100vh',background:'#071321',color:'#e8eef8',fontFamily:'inherit',padding:'32px 16px'}}>
     <div style={{maxWidth:650,margin:'0 auto'}}>
-      <a href="/register?job={job.id}" style={{color:'#e8c77e',textDecoration:'none'}}>← Back to registration</a>
+      <a href={`/register?job=${job.id}` } style={{color:'#e8c77e',textDecoration:'none'}}>← Back to registration</a>
       <section style={{marginTop:22,padding:28,borderRadius:20,border:'1px solid #34465a',background:'#0d1d2d'}}>
         <p style={{color:'#e8c77e',fontWeight:800,letterSpacing:2,fontSize:11}}>DMA 26 · REGISTRATION PAYMENT</p>
         <h1 style={{fontSize:32,margin:'8px 0'}}>Your selected opportunity</h1>

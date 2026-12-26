@@ -101,7 +101,7 @@ function PaymentPage() {
       <div style={{ maxWidth: 720, margin: 'auto' }}>
         <a href={'/register?job=' + job.id} style={{ color: '#e8c77e', textDecoration: 'none' }}>← Back to registration</a>
         <section style={{ marginTop: 20, padding: 26, borderRadius: 18, background: '#0d1d2d', border: '1px solid #263b50' }}>
-          <p style={{ color: '#e8c77e', fontWeight: 900, letterSpacing: 1 }}>GLOBAL WEALTH NETWORK · MANUAL REGISTRATION PAYMENT</p>
+          <p style={{ color: '#e8c77e', fontWeight: 900, letterSpacing: 1 }}>WORLDWIDE OPPORTUNITIES · MANUAL REGISTRATION PAYMENT</p>
           <h1 style={{ marginBottom: 8 }}>{job.title}</h1>
           <p style={{ fontSize: 32, color: '#e8c77e', fontWeight: 900, margin: '8px 0' }}>UGX {amount}</p>
           <p style={{ color: '#b8c7d8', lineHeight: 1.8 }}>Pay UGX {amount} for {job.title} for registration, learning, practical experience and Direct Job Provision.</p>
@@ -155,7 +155,7 @@ function PaymentPage() {
           {submitted ? (
             <div role="status" style={{ padding: 16, borderRadius: 10, background: '#123b32', color: '#c9f5df', lineHeight: 1.7 }}>
               <b>Submission saved on this device — Pending manual verification.</b><br />
-              Your transaction ID has been recorded in this browser session. This page does not yet send it to a Global Wealth Network administrator; secure server-side submission and an admin approval dashboard still need to be connected.
+              Your transaction ID has been recorded in this browser session. This page does not yet send it to a Worldwide Opportunities administrator; secure server-side submission and an admin approval dashboard still need to be connected.
             </div>
           ) : (
             <form onSubmit={submitTransaction} style={{ display: 'grid', gap: 13 }}>
@@ -174,7 +174,7 @@ function PaymentPage() {
               <button type="submit" style={{ padding: '14px 18px', border: 0, borderRadius: 9, background: '#e8c77e', color: '#071321', fontWeight: 900, cursor: 'pointer' }}>Submit transaction for approval</button>
             </form>
           )}
-          <p style={{ color: '#91a5ba', fontSize: 12, lineHeight: 1.7, marginTop: 18 }}>Submitting a transaction ID does not mean payment is approved. Global Wealth Network must verify the payment against the actual mobile-money confirmation before marking registration as paid. Income and trading results are not guaranteed.</p>
+          <p style={{ color: '#91a5ba', fontSize: 12, lineHeight: 1.7, marginTop: 18 }}>Submitting a transaction ID does not mean payment is approved. Worldwide Opportunities must verify the payment against the actual mobile-money confirmation before marking registration as paid. Income and trading results are not guaranteed.</p>
         </section>
       </div>
     </main>

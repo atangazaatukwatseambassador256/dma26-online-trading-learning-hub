@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { BookOpen, BriefcaseBusiness, ArrowRight, Sparkles } from 'lucide-react'
 
 export const Route = createFileRoute('/client-home')({ component: ClientHome })
@@ -67,7 +67,7 @@ function ClientHome() {
   )
 }
 
-const cardStyle: React.CSSProperties = {
+const cardStyle: CSSProperties = {
   minHeight: 310,
   display: 'flex',
   flexDirection: 'column',
@@ -81,5 +81,5 @@ const cardStyle: React.CSSProperties = {
   textDecoration: 'none',
   boxShadow: '0 20px 50px rgba(0,0,0,.2)',
 }
-const iconStyle: React.CSSProperties = { width: 62, height: 62, display: 'grid', placeItems: 'center', borderRadius: 16, color: '#f0d18d', background: 'rgba(232,199,126,.12)' }
-const actionStyle: React.CSSProperties = { marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: 10, color: '#f0d18d', fontWeight: 900, fontSize: 12, letterSpacing: 1 }
+const iconStyle: CSSProperties = { width: 62, height: 62, display: 'grid', placeItems: 'center', borderRadius: 16, color: '#f0d18d', background: 'rgba(232,199,126,.12)' }
+const actionStyle: CSSProperties = { marginTop: 'auto', display: 'inline-flex', alignItems: 'center', gap: 10, color: '#f0d18d', fontWeight: 900, fontSize: 12, letterSpacing: 1 }

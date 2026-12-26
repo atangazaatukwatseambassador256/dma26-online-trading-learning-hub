@@ -1,7 +1,7 @@
-# DMA 26 ONLINE TRADING LEARNING HUB
+# EFFINITY EARNINGS — ONLINE WORK, LEARNING & INCOME OPPORTUNITIES
 
-Welcome to DMA 26, an online learning platform for Forex, Cryptocurrency, Binary Options, and Online Business.
+Welcome to Effinity Earnings, a platform focused on online work, practical learning, earning opportunities, digital jobs, online businesses and trading education.
 
-Learn trading skills, understand market risks, and develop your financial knowledge.
+Explore work opportunities, develop practical skills, understand online business models and learn about trading risks.
 
 **Important:** All trading demonstrations are educational examples. Trading involves risk, and profits are never guaranteed.

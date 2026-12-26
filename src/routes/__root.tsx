@@ -8,8 +8,8 @@ import { NotFoundPage } from '@/components/error-pages'
 import '../styles.css'
 import '../dma.css'
 
-const siteName = 'Global Wealth Network | Online Work, Learning & Income Opportunities'
-const siteDescription = 'Explore online work, practical learning, earning opportunities, digital jobs, online businesses and trading education with Global Wealth Network.'
+const siteName = 'Worldwide Opportunities | Online Work, Learning & Income Opportunities'
+const siteDescription = 'Explore online work, practical learning, earning opportunities, digital jobs, online businesses and trading education with Worldwide Opportunities.'
 
 export const Route = createRootRoute({
   head: () => ({

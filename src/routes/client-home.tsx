@@ -5,7 +5,7 @@ import { BookOpen, BriefcaseBusiness, ArrowRight, Sparkles } from 'lucide-react'
 export const Route = createFileRoute('/client-home')({ component: ClientHome })
 
 function ClientHome() {
-  const [clientName, setClientName] = useState('DMA 26 Member')
+  const [clientName, setClientName] = useState('Effinity Earnings Member')
   const [jobTitle, setJobTitle] = useState('Your selected opportunity')
   const [jobId, setJobId] = useState('')
 
@@ -32,12 +32,12 @@ function ClientHome() {
     <main style={{ minHeight: '100vh', background: '#071321', color: '#eef4fb', padding: '28px 16px', fontFamily: 'inherit' }}>
       <div style={{ maxWidth: 1050, margin: '0 auto' }}>
         <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, flexWrap: 'wrap', marginBottom: 46 }}>
-          <a href="/" style={{ color: '#f0d18d', textDecoration: 'none', fontWeight: 900, letterSpacing: 1 }}>DMA 26</a>
+          <a href="/" style={{ color: '#f0d18d', textDecoration: 'none', fontWeight: 900, letterSpacing: 1 }} >EFFINITY EARNINGS</a>
           <a href="/account?mode=login" style={{ color: '#cbd5e1', textDecoration: 'none' }}>My account</a>
         </header>
 
         <section style={{ padding: '32px 0 24px' }}>
-          <span style={{ color: '#e8c77e', fontWeight: 900, letterSpacing: 2, fontSize: 12 }}>YOUR DMA 26 CLIENT HOME</span>
+          <span style={{ color: '#e8c77e', fontWeight: 900, letterSpacing: 2, fontSize: 12 }}>YOUR EFFINITY EARNINGS HOME</span>
           <h1 style={{ fontSize: 'clamp(30px, 5vw, 48px)', margin: '12px 0 8px', lineHeight: 1.12 }}>Welcome, {clientName}</h1>
           <p style={{ color: '#b8c7d8', fontSize: 17, lineHeight: 1.7, margin: 0 }}>Your selected opportunity: <strong style={{ color: '#f4d99c' }}>{jobTitle}</strong></p>
           <p style={{ color: '#9fb0c3', lineHeight: 1.7, maxWidth: 700 }}>Choose how you want to continue. You can prepare with the learning materials first or go to your selected opportunity.</p>
@@ -61,7 +61,7 @@ function ClientHome() {
           </a>
         </section>
 
-        <p style={{ marginTop: 28, color: '#7f94aa', fontSize: 12, lineHeight: 1.7 }}><Sparkles size={14} style={{ verticalAlign: 'middle', marginRight: 6 }} />Your learning and work access should be enabled only after DMA 26 has verified your payment.</p>
+        <p style={{ marginTop: 28, color: '#7f94aa', fontSize: 12, lineHeight: 1.7 }}><Sparkles size={14} style={{ verticalAlign: 'middle', marginRight: 6 }} />Your learning and work access should be enabled only after Effinity Earnings has verified your payment.</p>
       </div>
     </main>
   )

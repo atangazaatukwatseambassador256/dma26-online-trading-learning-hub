@@ -2,9 +2,9 @@ import { ArrowUpRight, ChartNoAxesCombined, Menu, X } from 'lucide-react'
 import { useState } from 'react'
 
 export function Brand({ footer = false }: { footer?: boolean }) {
-  return <a href="/" className={`dma-brand${footer ? ' dma-brand-footer' : ''}`} aria-label="Effinity Earnings home">
+  return <a href="/" className={`dma-brand${footer ? ' dma-brand-footer' : ''}`} aria-label="Global Wealth Network home">
     <span className="dma-brand-icon"><ChartNoAxesCombined size={23} strokeWidth={2.3} /></span>
-    <span className="dma-wordmark"><strong>EFFINITY<span> EARNINGS</span></strong><small>ONLINE WORK · LEARNING · EARNING</small></span>
+    <span className="dma-wordmark"><strong>GLOBAL WEALTH NETWORK</strong><small>ONLINE WORK · LEARNING · EARNING</small></span>
   </a>
 }
 
@@ -39,7 +39,7 @@ export function SiteFooter() {
         <div><Brand footer /><p>Online work opportunities, practical learning and earning pathways for curious learners.</p></div>
         <nav aria-label="Footer navigation"><a href="/#how-it-works">How it works</a><a href="/#passes">Study passes</a><a href="/account">My library</a><a href="/#faq">FAQ</a></nav>
       </div>
-      <div className="dma-footer-bottom"><span>© {new Date().getFullYear()} Effinity Earnings</span><span>For education only. Not financial advice.</span></div>
+      <div className="dma-footer-bottom"><span>© {new Date().getFullYear()} Global Wealth Network</span><span>For education only. Not financial advice.</span></div>
     </div>
   </footer>
 }

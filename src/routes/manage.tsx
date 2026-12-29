@@ -64,7 +64,7 @@ function Manage() {
       {problem && <p className="dma-notice dma-notice-error" role="alert">{problem}</p>}{message && <p className="dma-notice" role="status">{message}</p>}
       {draft ? <section className="dma-panel"><h2>{draft.id ? 'Edit note' : 'New note'}</h2><form onSubmit={save} className="dma-form"><fieldset disabled={busy}>
         <label>Title<input required maxLength={120} value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} /></label>
-        <label>Topic<input required maxLength={60} value={draft.category} onChange={(event) => setDraft({ ...draft, category: event.target.value })} /></label>
+        <label>Topic<input required maxLength={60} value={draft.category} onChange={(event) => setDraft({ ...draft, category: event.target.value })} /></label>{<p className="dma-field-help">For notes included in the paid Forex course, enter the topic exactly as <strong>Forex Trading</strong>. Students only see these notes after their Forex payment is confirmed.</p>}
         <label>Short summary<textarea required maxLength={300} rows={2} value={draft.summary} onChange={(event) => setDraft({ ...draft, summary: event.target.value })} /></label>
         <label>Note text<textarea required maxLength={50000} rows={11} value={draft.body} onChange={(event) => setDraft({ ...draft, body: event.target.value })} aria-describedby="note-writing-help" /></label>
         <p className="dma-field-help" id="note-writing-help">Use a blank line between paragraphs. To create a heading, start a line with two number signs and a space (##), with a blank line before and after it.</p>

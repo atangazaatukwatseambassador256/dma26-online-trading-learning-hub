@@ -6,6 +6,7 @@ import { getDb } from '../../db'
 import { notes, orders } from '../../db/schema'
 import { passExpiration, plans } from '@/lib/plans'
 import { beginCheckout, checkoutEnabled, verifyOrder } from '@/server/payments'
+import { jobGuides } from '@/lib/job-guides'
 
 const summary = { id: notes.id, title: notes.title, category: notes.category, summary: notes.summary }
 const payload = z.discriminatedUnion('action', [
@@ -65,6 +66,15 @@ export const Route = createFileRoute('/api/hub')({
       const viewer = profile(user)
       try {
         if (query.has('profile')) return json(viewer)
+        if (query.has('jobGuide')) {
+          const id = query.get('jobGuide') || ''
+          const guide = jobGuides[id]
+          if (!guide) return error('This job guide was not found.', 404)
+          const [order] = await db.select({ id: orders.id }).from(orders)
+            .where(and(eq(orders.userId, user.id), eq(orders.planId, 'job-' + id), eq(orders.status, 'paid'))).limit(1)
+          if (!viewer.admin && !order) return error('Register and complete the payment for this opportunity before opening its service guide.', 403)
+          return json(guide)
+        }
         const db = getDb()
         if (query.has('manage')) {
           if (!viewer.admin) return error('Only the site owner can manage notes.', 403)
@@ -80,6 +90,9 @@ export const Route = createFileRoute('/api/hub')({
         const activePass = Boolean(expiresAt && expiresAt.getTime() > Date.now())
         const [forexOrder] = await db.select({ id: orders.id }).from(orders)
           .where(and(eq(orders.userId, user.id), eq(orders.planId, 'forex-course'), eq(orders.status, 'paid'))).limit(1)
+        const paidJobOrders = await db.select({ planId: orders.planId }).from(orders)
+          .where(and(eq(orders.userId, user.id), eq(orders.status, 'paid')))
+        const jobAccessIds = [...new Set(paidJobOrders.map((order) => order.planId.startsWith('job-') ? order.planId.slice(4) : '').filter(Boolean))]
         const forexAccess = viewer.admin || Boolean(forexOrder)
         const canRead = viewer.admin || activePass || forexAccess
         if (query.has('note')) {
@@ -102,7 +115,7 @@ export const Route = createFileRoute('/api/hub')({
           canCheckOut(),
           canCheckOutForex(),
         ])
-        return json({ profile: viewer, expiresAt, forexAccess, checkoutEnabled: paymentsOpen, forexCheckoutEnabled: forexPaymentsOpen, notes: library,
+        return json({ profile: viewer, expiresAt, forexAccess, jobAccessIds, checkoutEnabled: paymentsOpen, forexCheckoutEnabled: forexPaymentsOpen, notes: library,
           orders: history.map(({ trackingId, ...order }) => ({ ...order, canVerify: Boolean(trackingId) })),
         })
       } catch {
@@ -136,8 +149,9 @@ export const Route = createFileRoute('/api/hub')({
         if (!plan) return error('This pass does not exist.', 404)
         if (!checkoutEnabled()) return error('Mobile Money checkout is not open yet. No payment was taken.', 503)
         if (!user.email) return error('An email address is required to pay.', 400)
+        if (plan.id.startsWith('job-') && !jobGuides[plan.id.slice(4)]) return error('This opportunity guide is not available.', 404)
         const published = await getDb().select({ id: notes.id }).from(notes).where(eq(notes.published, true)).limit(1)
-        if (!published.length) return error('Checkout opens when the first notes are published. No payment was taken.', 409)
+        if (!plan.id.startsWith('job-') && !published.length) return error('Checkout opens when the first notes are published. No payment was taken.', 409)
         if (plan.id === 'forex-course') {
           const forexPublished = await getDb().select({ id: notes.id }).from(notes)
             .where(and(eq(notes.published, true), eq(notes.category, 'Forex Trading'))).limit(1)

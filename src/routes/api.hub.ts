@@ -70,21 +70,31 @@ export const Route = createFileRoute('/api/hub')({
           return json(await db.select({ ...summary, published: notes.published }).from(notes).orderBy(desc(notes.updatedAt)))
         }
         const expiresAt = await expiration(user.id)
-        const canRead = viewer.admin || Boolean(expiresAt && expiresAt.getTime() > Date.now())
+        const activePass = Boolean(expiresAt && expiresAt.getTime() > Date.now())
+        const [forexOrder] = await db.select({ id: orders.id }).from(orders)
+          .where(and(eq(orders.userId, user.id), eq(orders.planId, 'forex-course'), eq(orders.status, 'paid'))).limit(1)
+        const forexAccess = viewer.admin || Boolean(forexOrder)
+        const canRead = viewer.admin || activePass || forexAccess
         if (query.has('note')) {
           if (!canRead) return error('An active study pass is needed to read this note.', 403)
           const id = query.get('note')
           if (!z.uuid().safeParse(id).success || !id) return error('Note not found.', 404)
           const [note] = await db.select().from(notes).where(and(eq(notes.id, id), eq(notes.published, true)))
-          return note ? json(note) : error('Note not found.', 404)
+          if (!note) return error('Note not found.', 404)
+          if (!viewer.admin && !activePass && forexAccess && note.category !== 'Forex Trading') return error('This note is not included in your Forex course.', 403)
+          return json(note)
         }
         const [library, history, paymentsOpen] = await Promise.all([
-          canRead ? db.select(summary).from(notes).where(eq(notes.published, true)).orderBy(asc(notes.category), asc(notes.title)) : [],
+          viewer.admin || activePass
+            ? db.select(summary).from(notes).where(eq(notes.published, true)).orderBy(asc(notes.category), asc(notes.title))
+            : forexAccess
+              ? db.select(summary).from(notes).where(and(eq(notes.published, true), eq(notes.category, 'Forex Trading'))).orderBy(asc(notes.title))
+              : [],
           db.select({ id: orders.id, planId: orders.planId, amount: orders.amount, status: orders.status, createdAt: orders.createdAt, trackingId: orders.trackingId })
             .from(orders).where(and(eq(orders.userId, user.id), isNotNull(orders.trackingId))).orderBy(desc(orders.createdAt)).limit(20),
           canCheckOut(),
         ])
-        return json({ profile: viewer, expiresAt, checkoutEnabled: paymentsOpen, notes: library,
+        return json({ profile: viewer, expiresAt, forexAccess, checkoutEnabled: paymentsOpen, notes: library,
           orders: history.map(({ trackingId, ...order }) => ({ ...order, canVerify: Boolean(trackingId) })),
         })
       } catch {

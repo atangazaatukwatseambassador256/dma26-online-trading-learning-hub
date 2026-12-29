@@ -115,7 +115,7 @@ export const Route = createFileRoute('/api/hub')({
           canCheckOut(),
           canCheckOutForex(),
         ])
-        return json({ profile: viewer, expiresAt, forexAccess, jobAccessIds, checkoutEnabled: paymentsOpen, forexCheckoutEnabled: forexPaymentsOpen, notes: library,
+        return json({ profile: viewer, expiresAt, forexAccess, jobAccessIds, checkoutEnabled: paymentsOpen, forexCheckoutEnabled: forexPaymentsOpen, jobCheckoutEnabled: checkoutEnabled(), notes: library,
           orders: history.map(({ trackingId, ...order }) => ({ ...order, canVerify: Boolean(trackingId) })),
         })
       } catch {

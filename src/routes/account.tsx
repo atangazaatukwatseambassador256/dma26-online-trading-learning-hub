@@ -28,7 +28,8 @@ function Account() {
   const invite = useRef('')
   const callback = useRef<ReturnType<typeof handleAuthCallback> | null>(null)
   const chosen = plans.find((plan) => plan.id === planId)
-  const active = Boolean(hub && (hub.profile.admin || (hub.expiresAt && new Date(hub.expiresAt).getTime() > Date.now())))
+  const availablePlans = planId === 'forex-course' ? plans.filter((plan) => plan.id === 'forex-course') : plans
+  const active = Boolean(hub && (hub.profile.admin || hub.forexAccess || (hub.expiresAt && new Date(hub.expiresAt).getTime() > Date.now())))
 
   async function loadAccount() {
     setSignedIn(Boolean(await getUser()))
@@ -46,6 +47,7 @@ function Account() {
           data = await hubApi<Hub>()
           setHub(data)
           const status = data.orders.find((item) => item.id === order.id)?.status
+          if (status === 'paid') window.localStorage.removeItem('dma26-selected-plan')
           setMessage(status === 'paid' ? 'Payment confirmed. Your study time has been added.' : 'Check your payment status below. Your library opens once payment is confirmed.')
         } catch {
           setProblem('We couldn’t check the payment yet. You can try again from your payment history.')
@@ -64,7 +66,9 @@ function Account() {
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search)
-    setPlanId(query.get('plan') ?? '')
+    const requestedPlan = query.get('plan') || window.localStorage.getItem('dma26-selected-plan') || ''
+    setPlanId(requestedPlan)
+    if (requestedPlan) window.localStorage.setItem('dma26-selected-plan', requestedPlan)
     setMode(query.get('mode') === 'register' || (query.has('plan') && query.get('mode') !== 'login') ? 'register' : 'login')
     let mounted = true
     callback.current ??= handleAuthCallback()
@@ -173,6 +177,7 @@ function Account() {
         const updated = await hubApi<Hub>()
         setHub(updated)
         const status = updated.orders.find((order) => order.id === id)?.status
+        if (status === 'paid') window.localStorage.removeItem('dma26-selected-plan')
         setMessage(status === 'paid' ? 'Payment confirmed. Your study time has been added.' : status === 'failed' ? 'The payment was not successful.' : status === 'reversed' ? 'The payment was reversed.' : 'Payment is still pending. Try again in a moment.')
       } else await loadAccount()
     } catch (error) {
@@ -186,7 +191,7 @@ function Account() {
     <main className="dma-workspace">
       {booting ? <div className="dma-container"><div className="dma-panel dma-loading" role="status">Opening your learning space…</div></div>
         : hub ? <div className="dma-container">
-          <div className="dma-workspace-head"><div><span className="dma-eyebrow"><BookOpen size={15} /> YOUR LEARNING SPACE</span><h1>My library</h1><p>Welcome, {hub.profile.name}. Pick up whenever you’re ready.</p></div><div className="dma-workspace-actions">{hub.profile.admin && <a href="/manage" className="dma-button dma-outline"><Pencil size={15} /> Manage notes</a>}<button type="button" className="dma-button dma-outline" onClick={endSession} disabled={Boolean(busy)}><LogOut size={15} /> Log out</button></div></div>
+          <div className="dma-workspace-head"><div><span className="dma-eyebrow"><BookOpen size={15} /> YOUR LEARNING SPACE</span><h1>My library</h1><p>Welcome, {hub.profile.name}. Pick up whenever you’re ready.</p></div><div className="dma-workspace-actions">{hub.forexAccess && <a href="/forex-tools" className="dma-button dma-primary"><ArrowRight size={15} /> Start Now</a>}{hub.profile.admin && <a href="/manage" className="dma-button dma-outline"><Pencil size={15} /> Manage notes</a>}<button type="button" className="dma-button dma-outline" onClick={endSession} disabled={Boolean(busy)}><LogOut size={15} /> Log out</button></div></div>
           {problem && <div className="dma-notice dma-notice-error" role="alert">{problem}</div>}
           {message && <div className="dma-notice" role="status">{message}</div>}
           {note && active ? <article className="dma-panel dma-reader">
@@ -204,8 +209,8 @@ function Account() {
               </section>}
             </div>
             <aside className="dma-panel dma-pass-panel" aria-labelledby="my-pass-title"><div className="dma-panel-heading"><div><span className="dma-eyebrow">FLEXIBLE ACCESS</span><h2 id="my-pass-title">Study passes</h2></div><span className="dma-panel-icon"><CalendarDays size={22} /></span></div>
-              <p className="dma-pass-status"><Clock3 size={16} /> {hub.profile.admin ? 'Owner access' : active && hub.expiresAt ? `Active until ${displayDate(hub.expiresAt)} EAT` : 'No active pass'}</p>
-              <fieldset className="dma-pass-options"><legend className="dma-sr-only">Choose a study pass</legend>{plans.map((plan) => <label className="dma-pass-option" key={plan.id}><input type="radio" name="study-pass" value={plan.id} checked={planId === plan.id} onChange={() => setPlanId(plan.id)} /><span>{plan.days} {plan.days === 1 ? 'day' : 'days'}</span><strong>UGX {formatAmount(plan.amount)}</strong></label>)}</fieldset>
+              <p className="dma-pass-status"><Clock3 size={16} /> {hub.profile.admin ? 'Owner access' : hub.forexAccess ? 'Forex course access active' : active && hub.expiresAt ? `Active until ${displayDate(hub.expiresAt)} EAT` : 'No active pass'}</p>
+              <fieldset className="dma-pass-options"><legend className="dma-sr-only">Choose a study pass</legend>{availablePlans.map((plan) => <label className="dma-pass-option" key={plan.id}><input type="radio" name="study-pass" value={plan.id} checked={planId === plan.id} onChange={() => setPlanId(plan.id); window.localStorage.setItem('dma26-selected-plan', plan.id)} /><span>{plan.id === 'forex-course' ? 'Forex course access' : `${plan.days} ${plan.days === 1 ? 'day' : 'days'}`}</span><strong>UGX {formatAmount(plan.amount)}</strong></label>)}</fieldset>
               {hub.checkoutEnabled ? <button type="button" className="dma-button dma-primary dma-fill" disabled={!chosen || Boolean(busy)} onClick={() => void run('checkout')}><Smartphone size={17} /> {busy === 'checkout' ? 'Opening checkout…' : 'Pay with Mobile Money'}</button>
                 : <p className="dma-notice"><Smartphone size={18} /> Mobile Money checkout is not open yet. No payment will be taken.</p>}
             </aside>

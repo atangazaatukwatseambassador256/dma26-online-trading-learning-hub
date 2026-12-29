@@ -1,4 +1,5 @@
 export const plans = [
+  { id: 'forex-course', name: 'Forex Course Access', days: 0, amount: 44500, description: 'One-time payment for ongoing access to the Forex learning library.' },
   { id: 'day', name: 'Day Pass', days: 1, amount: 500, description: 'A short session to explore the library.' },
   { id: 'two-day', name: 'Two-Day Pass', days: 2, amount: 1000, description: 'A little extra time to review what you learn.' },
   { id: 'five-day', name: 'Five-Day Pass', days: 5, amount: 2000, description: 'Room to study a few topics at your own pace.' },

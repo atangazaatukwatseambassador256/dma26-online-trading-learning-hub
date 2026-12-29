@@ -8,6 +8,7 @@ export type Hub = {
   jobAccessIds: string[]
   checkoutEnabled: boolean
   forexCheckoutEnabled: boolean
+  jobCheckoutEnabled: boolean
   notes: NoteSummary[]
   orders: { id: string; planId: string; amount: number; status: 'pending' | 'paid' | 'failed' | 'reversed'; createdAt: string; canVerify: boolean }[]
 }

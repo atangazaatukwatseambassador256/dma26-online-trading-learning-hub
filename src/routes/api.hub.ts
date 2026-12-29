@@ -128,9 +128,13 @@ export const Route = createFileRoute('/api/hub')({
         if (!plan) return error('This pass does not exist.', 404)
         if (!checkoutEnabled()) return error('Mobile Money checkout is not open yet. No payment was taken.', 503)
         if (!user.email) return error('An email address is required to pay.', 400)
-        const published = await getDb().select({ id: notes.id }).from(notes)
-          .where(and(eq(notes.published, true), eq(notes.category, 'Forex Trading'))).limit(1)
-        if (plan.id === 'forex-course' && !published.length) return error('Forex course checkout opens when the Forex notes are published. No payment was taken.', 409)
+        const published = await getDb().select({ id: notes.id }).from(notes).where(eq(notes.published, true)).limit(1)
+        if (!published.length) return error('Checkout opens when the first notes are published. No payment was taken.', 409)
+        if (plan.id === 'forex-course') {
+          const forexPublished = await getDb().select({ id: notes.id }).from(notes)
+            .where(and(eq(notes.published, true), eq(notes.category, 'Forex Trading'))).limit(1)
+          if (!forexPublished.length) return error('Forex course checkout opens when the Forex notes are published. No payment was taken.', 409)
+        }
         const url = await beginCheckout(user.id, user.email, plan)
         return url ? json({ url }) : error('Mobile Money checkout is not open yet.', 503)
       } catch {

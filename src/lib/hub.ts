@@ -6,6 +6,7 @@ export type Hub = {
   expiresAt: string | null
   forexAccess: boolean
   checkoutEnabled: boolean
+  forexCheckoutEnabled: boolean
   notes: NoteSummary[]
   orders: { id: string; planId: string; amount: number; status: 'pending' | 'paid' | 'failed' | 'reversed'; createdAt: string; canVerify: boolean }[]
 }

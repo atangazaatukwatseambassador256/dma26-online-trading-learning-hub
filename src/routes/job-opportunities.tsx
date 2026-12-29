@@ -8,6 +8,7 @@ import { plans } from '@/lib/plans'
 export const Route = createFileRoute('/job-opportunities')({ component: JobOpportunities })
 
 const details: Record<string, { title: string; search: string; note: string }> = {
+  'forex': { title: 'Forex Trading', search: 'forex market analyst financial markets research', note: 'Retail forex trading is not employment and profits are not guaranteed. This search is for legitimate related roles such as market research, financial content and support work. Never pay a recruiter or deposit money to secure a job.' },
   'social-media': { title: 'Social Media Management', search: 'social media management', note: 'Look for social media manager, content scheduler and community manager projects.' },
   'video-editing': { title: 'Short-form Video Editing', search: 'short form video editing', note: 'Search for Reels, TikTok, YouTube Shorts and video editor projects.' },
   'website-creation': { title: 'Website Creation', search: 'website development wordpress web design', note: 'Look for website builds, WordPress setup, landing pages and website maintenance.' },

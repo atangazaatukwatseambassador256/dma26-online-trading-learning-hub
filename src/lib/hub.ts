@@ -5,6 +5,7 @@ export type Hub = {
   profile: Profile
   expiresAt: string | null
   forexAccess: boolean
+  jobAccessIds: string[]
   checkoutEnabled: boolean
   forexCheckoutEnabled: boolean
   notes: NoteSummary[]

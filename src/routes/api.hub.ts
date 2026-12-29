@@ -39,6 +39,13 @@ async function canCheckOut() {
   return Boolean(published.length)
 }
 
+async function canCheckOutForex() {
+  if (!checkoutEnabled()) return false
+  const published = await getDb().select({ id: notes.id }).from(notes)
+    .where(and(eq(notes.published, true), eq(notes.category, 'Forex Trading'))).limit(1)
+  return Boolean(published.length)
+}
+
 async function expiration(userId: string) {
   const payments = await getDb().select({ days: orders.days, paidAt: orders.paidAt }).from(orders)
     .where(and(eq(orders.userId, userId), eq(orders.status, 'paid'), isNotNull(orders.paidAt)))
@@ -84,7 +91,7 @@ export const Route = createFileRoute('/api/hub')({
           if (!viewer.admin && !activePass && forexAccess && note.category !== 'Forex Trading') return error('This note is not included in your Forex course.', 403)
           return json(note)
         }
-        const [library, history, paymentsOpen] = await Promise.all([
+        const [library, history, paymentsOpen, forexPaymentsOpen] = await Promise.all([
           viewer.admin || activePass
             ? db.select(summary).from(notes).where(eq(notes.published, true)).orderBy(asc(notes.category), asc(notes.title))
             : forexAccess
@@ -93,8 +100,9 @@ export const Route = createFileRoute('/api/hub')({
           db.select({ id: orders.id, planId: orders.planId, amount: orders.amount, status: orders.status, createdAt: orders.createdAt, trackingId: orders.trackingId })
             .from(orders).where(and(eq(orders.userId, user.id), isNotNull(orders.trackingId))).orderBy(desc(orders.createdAt)).limit(20),
           canCheckOut(),
+          canCheckOutForex(),
         ])
-        return json({ profile: viewer, expiresAt, forexAccess, checkoutEnabled: paymentsOpen, notes: library,
+        return json({ profile: viewer, expiresAt, forexAccess, checkoutEnabled: paymentsOpen, forexCheckoutEnabled: forexPaymentsOpen, notes: library,
           orders: history.map(({ trackingId, ...order }) => ({ ...order, canVerify: Boolean(trackingId) })),
         })
       } catch {

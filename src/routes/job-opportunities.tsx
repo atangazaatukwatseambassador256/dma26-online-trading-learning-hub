@@ -2,6 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { ArrowLeft, ExternalLink, ShieldCheck } from 'lucide-react'
 import { SiteFooter, SiteHeader } from '@/components/site-shell'
+import { HubError, hubApi, type Hub } from '@/lib/hub'
 import { plans } from '@/lib/plans'
 
 export const Route = createFileRoute('/job-opportunities')({ component: JobOpportunities })
@@ -50,17 +51,27 @@ const details: Record<string, { title: string; search: string; note: string }> =
 
 function JobOpportunities() {
   const [jobId, setJobId] = useState('')
-  useEffect(() => { setJobId(new URLSearchParams(window.location.search).get('job') || '') }, [])
+  const [hub, setHub] = useState<Hub | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [problem, setProblem] = useState('')
+  useEffect(() => {
+    let mounted = true
+    const id = new URLSearchParams(window.location.search).get('job') || ''
+    setJobId(id)
+    void hubApi<Hub>().then((data) => { if (mounted) setHub(data) }).catch((error) => { if (mounted) setProblem(error instanceof HubError ? error.message : 'Please sign in to continue.') }).finally(() => { if (mounted) setLoading(false) })
+    return () => { mounted = false }
+  }, [])
+  const allowed = Boolean(hub && (hub.profile.admin || (jobId === 'forex' ? hub.forexAccess : hub.jobAccessIds.includes(jobId))))
   const item = details[jobId]
   const title = item?.title ?? plans.find((plan) => plan.id === 'job-' + jobId)?.name.replace(' Starter Guide', '') ?? 'Your selected opportunity'
   const q = encodeURIComponent(item?.search ?? title)
   const upwork = 'https://www.upwork.com/nx/search/jobs/?q=' + q
   return <>
-    <SiteHeader current="account" member />
+    <SiteHeader current="account" member={Boolean(hub)} />
     <main className="dma-workspace"><div className="dma-container">
       <a href="/account" className="dma-text-button"><ArrowLeft size={16} /> Back to my learning space</a>
       <section className="dma-panel" style={{marginTop:18}}>
-        <span className="dma-eyebrow"><ShieldCheck size={15} /> REAL CLIENTS & OPPORTUNITY PLATFORMS</span>
+        {loading ? <p>Checking your registered opportunity…</p> : !allowed ? <><h1>Access not available yet</h1><p>{problem || 'Complete registration and payment for this opportunity, then return here from your account.'}</p><a href="/account" className="dma-button dma-primary">Go to my account</a></> : <><span className="dma-eyebrow"><ShieldCheck size={15} /> REAL CLIENTS & OPPORTUNITY PLATFORMS</span>
         <h1>Start Working Now: {title}</h1>
         <p>{item?.note ?? 'Use established marketplaces to find genuine client projects. Read each listing and verify the buyer before accepting work.'}</p>
         <div className="dma-reading-body">
@@ -75,7 +86,7 @@ function JobOpportunities() {
           <h2>Before you accept any opportunity</h2>
           <ul><li>Never pay a recruiter to guarantee you a job, interview or contract.</li><li>Never share your password, mobile-money PIN, OTP or wallet recovery phrase.</li><li>Agree the exact task, deadline, price, revisions and payment method in writing.</li><li>Use platform payment protection where available and keep important messages on-platform.</li><li>Check the employer or buyer independently; reject unrealistic guaranteed-income offers.</li></ul>
         </div>
-        <div className="dma-workspace-actions"><a href={'/job-service?job='+encodeURIComponent(jobId)} className="dma-button dma-outline">Learn Before the Job</a><a href="/account" className="dma-button dma-primary">Back to my learning space</a></div>
+        <div className="dma-workspace-actions"><a href={jobId === 'forex' ? '/account#notes-title' : '/job-service?job='+encodeURIComponent(jobId)} className="dma-button dma-outline">Learn Before the Job</a><a href="/account" className="dma-button dma-primary">Back to my learning space</a></div></>}
       </section>
     </div></main>
     <SiteFooter />

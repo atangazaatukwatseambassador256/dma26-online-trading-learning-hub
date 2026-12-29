@@ -4,6 +4,7 @@ export type Profile = { name: string; admin: boolean }
 export type Hub = {
   profile: Profile
   expiresAt: string | null
+  forexAccess: boolean
   checkoutEnabled: boolean
   notes: NoteSummary[]
   orders: { id: string; planId: string; amount: number; status: 'pending' | 'paid' | 'failed' | 'reversed'; createdAt: string; canVerify: boolean }[]

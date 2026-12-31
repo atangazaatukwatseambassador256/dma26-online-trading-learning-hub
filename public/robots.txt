@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://moonlit-starship-907887.netlify.app/sitemap.xml
+Sitemap: https://dma26-online-trading-learning-hub.netlify.app/sitemap.xml

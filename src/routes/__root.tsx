@@ -8,48 +8,34 @@ import { NotFoundPage } from '@/components/error-pages'
 import '../styles.css'
 import '../dma.css'
 
-const siteName = 'Worldwide Opportunities | Online Work, Learning & Income Opportunities'
-const siteDescription = 'Explore online work, practical learning, earning opportunities, digital jobs, online businesses and trading education with Worldwide Opportunities.'
+const siteName = 'Worldwide Opportunities | Online Jobs & Work Opportunities'
+const siteDescription = 'Worldwide Opportunities helps people discover online jobs, digital work, practical learning resources and ways to build skills for earning online.'
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
-      {
-        charSet: 'utf-8',
-      },
-      {
-        name: 'viewport',
-        content: 'width=device-width, initial-scale=1',
-      },
-      {
-        title: siteName,
-      },
-      {
-        name: 'description',
-        content: siteDescription,
-      },
+      { charSet: 'utf-8' },
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { title: siteName },
+      { name: 'description', content: siteDescription },
       {
         name: 'google-site-verification',
         content: 'VpWEhSlYfs7Af5ujVubA3myj5jt2d8pFXQh9UOw365Q',
       },
-      {
-        property: 'og:title',
-        content: siteName,
-      },
-      {
-        property: 'og:description',
-        content: siteDescription,
-      },
-      {
-        property: 'og:type',
-        content: 'website',
-      },
-      {
-        name: 'twitter:card',
-        content: 'summary_large_image',
-      },
+      { property: 'og:site_name', content: 'Worldwide Opportunities' },
+      { property: 'og:title', content: siteName },
+      { property: 'og:description', content: siteDescription },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:url', content: 'https://dma26-online-trading-learning-hub.netlify.app/' },
+      { name: 'twitter:card', content: 'summary' },
+      { name: 'twitter:title', content: siteName },
+      { name: 'twitter:description', content: siteDescription },
     ],
     links: [
+      {
+        rel: 'canonical',
+        href: 'https://dma26-online-trading-learning-hub.netlify.app/',
+      },
       {
         rel: 'icon',
         type: 'image/svg+xml',
